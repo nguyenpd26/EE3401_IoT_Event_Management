@@ -38,9 +38,6 @@ int main() {
     EventQueue event_queue;
     HashTable state_registry;
 
-    // =========================================================================
-    // PHASE 1: STEADY-STATE 1-IN / 1-OUT PIPELINE (20 Iterations)
-    // =========================================================================
     std::cout << ">>> PHASE 1: Steady-State Pipeline (Balanced Throughput) <<<\n";
     RingBuffer steady_buffer(16, OverflowPolicy::DropNew);
 
@@ -64,9 +61,6 @@ int main() {
     }
     print_telemetry_summary("PHASE 1 TELEMETRY (STEADY-STATE)", steady_buffer);
 
-    // =========================================================================
-    // PHASE 2: BURST OVERFLOW TEST — DropNew Policy (20 Pushes into 16 Slots)
-    // =========================================================================
     std::cout << ">>> PHASE 2: Burst Overflow Test (Policy: DropNew) <<<\n";
     RingBuffer drop_new_buffer(16, OverflowPolicy::DropNew);
 
@@ -89,9 +83,6 @@ int main() {
     }
     print_telemetry_summary("PHASE 2 TELEMETRY (DropNew)", drop_new_buffer);
 
-    // =========================================================================
-    // PHASE 3: BURST OVERFLOW TEST — OverwriteOldest Policy (20 Pushes / 16 Slots)
-    // =========================================================================
     std::cout << ">>> PHASE 3: Burst Overflow Test (Policy: OverwriteOldest) <<<\n";
     RingBuffer overwrite_buffer(16, OverflowPolicy::OverwriteOldest);
 
@@ -113,9 +104,7 @@ int main() {
     }
     print_telemetry_summary("PHASE 3 TELEMETRY (OverwriteOldest)", overwrite_buffer);
 
-    // =========================================================================
-    // FINAL REGISTRY QUERY & MEMORY LEAK VERIFICATION
-    // =========================================================================
+    // FINAL REGISTRY QUERY AND MEMORY LEAK VERIFICATION
     IoTEvent latest_temp;
     if (state_registry.lookup("DEV_TEMP_001", latest_temp)) {
         std::cout << "[REGISTRY] Latest state for DEV_TEMP_001: "
